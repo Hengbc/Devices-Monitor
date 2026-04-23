@@ -1,0 +1,11 @@
+host,ssh_user,device_name,device_id,agent_token,device_type,server_room,rack_number,rack_position
+192.168.100.201,ubuntu,ubuntu-node-01,replace-id-01,replace-token-01,ubuntu-server,A1,R1,01
+192.168.100.202,ubuntu,ubuntu-node-02,replace-id-02,replace-token-02,ubuntu-server,A1,R1,02
+192.168.100.203,ubuntu,ubuntu-node-03,replace-id-03,replace-token-03,ubuntu-server,A1,R1,03
+192.168.100.204,ubuntu,ubuntu-node-04,replace-id-04,replace-token-04,ubuntu-server,A1,R1,04
+192.168.100.205,ubuntu,ubuntu-node-05,replace-id-05,replace-token-05,ubuntu-server,A1,R1,05
+192.168.100.206,ubuntu,ubuntu-node-06,replace-id-06,replace-token-06,ubuntu-server,A1,R1,06
+192.168.100.207,ubuntu,ubuntu-node-07,replace-id-07,replace-token-07,ubuntu-server,A1,R1,07
+192.168.100.208,ubuntu,ubuntu-node-08,replace-id-08,replace-token-08,ubuntu-server,A1,R1,08
+192.168.100.209,ubuntu,ubuntu-node-09,replace-id-09,replace-token-09,ubuntu-server,A1,R1,09
+192.168.100.210,ubuntu,ubuntu-node-10,replace-id-10,replace-token-10,ubuntu-server,A1,R1,10

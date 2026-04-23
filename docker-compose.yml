@@ -1,0 +1,53 @@
+services:
+  scylla:
+    image: ${SCYLLA_IMAGE:-scylladb/scylla@sha256:d450d2d8636ab7b511b68180b4c535bf2294d0d6427adf11fc7f4bddfdbff35a}
+    container_name: device-monitor-scylla
+    command:
+      - --developer-mode=1
+    healthcheck:
+      test: ["CMD-SHELL", "nodetool statusbinary | grep -q running && nodetool statusgossip | grep -q running || exit 1"]
+      interval: 20s
+      timeout: 10s
+      retries: 15
+      start_period: 40s
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: device-monitor-backend
+    depends_on:
+      scylla:
+        condition: service_healthy
+    environment:
+      SCYLLA_CONTACT_POINTS: scylla
+      SCYLLA_PORT: 9042
+      SCYLLA_KEYSPACE: ${SCYLLA_KEYSPACE:-device_monitor}
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-dev-change-me}
+      ACCESS_TOKEN_EXPIRE_HOURS: ${ACCESS_TOKEN_EXPIRE_HOURS:-8}
+      HEARTBEAT_TTL_SECONDS: ${HEARTBEAT_TTL_SECONDS:-1209600}
+      OPERATION_LOG_TTL_SECONDS: ${OPERATION_LOG_TTL_SECONDS:-0}
+      IPMI_USER: ${IPMI_USER:-albert}
+      IPMI_PASS: ${IPMI_PASS:-Test1234}
+      IPMI_PORT: ${IPMI_PORT:-623}
+    ports:
+      - "8006:8000"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    container_name: device-monitor-frontend
+    depends_on:
+      backend:
+        condition: service_started
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL:-http://localhost:8000}
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

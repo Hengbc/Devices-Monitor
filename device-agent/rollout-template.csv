@@ -1,0 +1,3 @@
+host,ssh_user,device_name,device_id,agent_token,device_type,server_room,rack_number,rack_position
+192.168.100.201,ubuntu,ubuntu-node-01,replace-id-01,replace-token-01,ubuntu-server,A1,R1,01
+192.168.100.202,ubuntu,ubuntu-node-02,replace-id-02,replace-token-02,ubuntu-server,A1,R1,02

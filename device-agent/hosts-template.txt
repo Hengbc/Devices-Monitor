@@ -1,0 +1,9 @@
+# One host per line for bulk_enroll_ubuntu.py
+# Use just the host when all machines share the same SSH user and you pass --ssh-user.
+100.100.0.108
+100.100.0.109
+100.100.0.110
+
+# You can also include the SSH user per line:
+# 100.100.0.120,s07-14
+# 100.100.0.121 otheruser

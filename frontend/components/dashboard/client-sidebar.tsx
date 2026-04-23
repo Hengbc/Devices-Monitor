@@ -1,0 +1,161 @@
+"use client"
+
+import { useMemo } from "react"
+import {
+  AlertTriangle,
+  ClipboardList,
+  LayoutDashboard,
+  LogOut,
+  MonitorDot,
+  Server,
+  UserCircle2,
+  Zap,
+  type LucideIcon,
+} from "lucide-react"
+
+import { useAuth } from "@/components/auth-provider"
+import { useI18n } from "@/components/i18n-provider"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import type { ClientSection } from "@/lib/client-sections"
+import { cn } from "@/lib/utils"
+
+interface ClientSidebarProps {
+  activeSection: ClientSection
+  availableSections: ClientSection[]
+  onSectionChange: (section: ClientSection) => void
+}
+
+interface NavItem {
+  id: ClientSection
+  label: string
+  icon: LucideIcon
+}
+
+const navItems: Record<ClientSection, NavItem> = {
+  overview: { id: "overview", label: "Overview", icon: LayoutDashboard },
+  devices: { id: "devices", label: "Devices", icon: Server },
+  alerts: { id: "alerts", label: "Alerts", icon: AlertTriangle },
+  logs: { id: "logs", label: "Activity", icon: ClipboardList },
+}
+
+export function ClientSidebar({
+  activeSection,
+  availableSections,
+  onSectionChange,
+}: ClientSidebarProps) {
+  const { logout, user } = useAuth()
+  const { t } = useI18n()
+
+  const initials = useMemo(() => {
+    const source = user?.full_name || user?.username || "Client User"
+    return source
+      .split(" ")
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? "")
+      .join("")
+  }, [user?.full_name, user?.username])
+
+  return (
+    <aside className="flex h-screen w-[252px] shrink-0 flex-col border-r border-border bg-card">
+      <div className="flex h-14 items-center gap-2.5 border-b border-border px-4">
+        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-chart-2">
+          <Zap className="h-4 w-4 text-primary-foreground" />
+        </div>
+        <div className="min-w-0">
+          <p className="text-sm font-semibold tracking-tight text-foreground">
+            {t("Device Monitor")}
+          </p>
+          <p className="text-[11px] text-muted-foreground">
+            {t("Client workspace")}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-3 flex-1 px-3">
+        <p className="mb-2 px-2 text-[10px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+          {t("Workspace")}
+        </p>
+        <nav className="space-y-0.5">
+          {availableSections.map((section) => {
+            const item = navItems[section]
+            return (
+              <SidebarButton
+                key={item.id}
+                item={{ ...item, label: t(item.label) }}
+                isActive={activeSection === item.id}
+                onClick={() => onSectionChange(item.id)}
+              />
+            )
+          })}
+        </nav>
+      </div>
+
+      <div className="border-t border-border px-3 py-3">
+        <div className="rounded-xl border border-border/70 bg-muted/40 px-3 py-2.5">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-chart-2/20">
+              <span className="text-xs font-medium text-chart-2">
+                {initials || "CU"}
+              </span>
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium text-foreground">
+                {user?.full_name || user?.username || t("Client user")}
+              </p>
+              <p className="truncate text-[11px] text-muted-foreground">
+                {user?.username || "client"}
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-2.5 flex items-center justify-between gap-2">
+            <Badge variant="secondary" className="gap-1 text-[11px]">
+              <MonitorDot className="h-3 w-3" />
+              {t("Client")}
+            </Badge>
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              className="h-7 px-2 text-[11px]"
+              onClick={() => {
+                logout()
+                window.location.replace("/login")
+              }}
+            >
+              <LogOut className="h-4 w-4" />
+              {t("Sign out")}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </aside>
+  )
+}
+
+interface SidebarButtonProps {
+  item: NavItem
+  isActive: boolean
+  onClick: () => void
+}
+
+function SidebarButton({ item, isActive, onClick }: SidebarButtonProps) {
+  const Icon = item.icon
+
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={cn(
+        "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        isActive
+          ? "bg-primary font-medium text-primary-foreground shadow-sm"
+          : "text-foreground/80 hover:bg-muted/80 hover:text-foreground",
+      )}
+    >
+      <Icon className="h-4 w-4 shrink-0" />
+      <span className="flex-1 text-left">{item.label}</span>
+    </button>
+  )
+}

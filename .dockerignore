@@ -1,0 +1,13 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+backend/.venv
+backend/server_room.db
+frontend/node_modules
+frontend/.next
+device-agent/.venv
+device-agent/__pycache__
+ubuntu-agent-packages

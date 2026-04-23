@@ -1,0 +1,18 @@
+.env
+.codex
+
+# Common dependency/build outputs
+node_modules/
+dist/
+build/
+.next/
+out/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log

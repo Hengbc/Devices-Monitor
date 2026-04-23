@@ -1,0 +1,15 @@
+[Unit]
+Description=Device Monitor Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/device-monitor-agent
+EnvironmentFile=/etc/device-monitor-agent/device-agent.env
+ExecStart=/opt/device-monitor-agent/.venv/bin/python /opt/device-monitor-agent/device_agent.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

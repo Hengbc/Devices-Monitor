@@ -1,0 +1,3 @@
+device_name,device_type,model,cpu_info,memory_info,disk_info,storage_info,ip_address,mac_address,operating_system,server_room,rack_number,rack_position,ipmi_host,ipmi_port,ipmi_user,status,remarks,tags
+ubuntu-node-01,ubuntu-server,vm-small,4 vCPU,8 GB,120 GB,"Drive 1: Virtual Disk | SSD | 120 GB",10.0.0.11,00:11:22:33:44:55,Ubuntu 24.04,A1,R1,01,10.0.10.11,623,ADMIN,offline,Primary monitor node,"production, rack-a1"
+ubuntu-node-02,ubuntu-server,vm-medium,8 vCPU,16 GB,240 GB,"Drive 1: Virtual Disk | SSD | 240 GB",10.0.0.12,00:11:22:33:44:66,Ubuntu 24.04,A1,R1,02,10.0.10.12,623,ADMIN,offline,Secondary monitor node,"staging, rack-a1"
